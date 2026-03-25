@@ -1,0 +1,54 @@
+[
+  
+  {
+    "name": "BakeHub App",
+    "desc": "A comprehensive Flutter mobile application for bakery management with order tracking, inventory management, and customer dashboard features",
+    "image": "bakehub1",
+    "category": "App Development",
+    "links": {
+      "view": "#",
+      "code": "https://github.com/ibrahimkhan7059/bakery-app"
+    }
+  },
+  {
+    "name": "BakeHub Website",
+    "desc": "A full-stack Laravel web application for bakery business with admin panel, product management, online ordering system, and payment integration",
+    "image": "Bakehub2",
+    "category": "Web Development",
+    "links": {
+      "view": "#",
+      "code": "https://github.com/ibrahimkhan7059/bakery-admin"
+    }
+  },
+  {
+    "name": "Edubazaar",
+    "desc": "A Flutter-based student marketplace app built with Supabase backend. Students can donate, buy, and sell books, notes, and educational materials. Features real-time chat for student-to-student communication and peer-to-peer transactions",
+    "image": "edubazaar",
+    "category": "App Development",
+    "links": {
+      "view": "#",
+      "code": "https://github.com/ibrahimkhan7059/Edubazaar"
+    }
+  },
+  {
+    "name": "AjElectric",
+    "desc": "A full-featured e-commerce website built with Laravel for electrical and solar products. Features dual-side platform with admin dashboard for inventory management and user storefront for browsing, searching, and purchasing electric and solar equipment",
+    "image": "aj",
+    "category": "Web Development",
+    "links": {
+      "view": "#",
+      "code": "https://github.com/ibrahimkhan7059/bijliwala"
+    }
+  },
+  {
+    "name": "House Price Analysis",
+    "desc": "ML project predicting house prices using Pakistani real estate data. Linear Regression, Random Forest, and Gradient Boosting models with data preprocessing, EDA, feature engineering, and MAE/MSE/R² evaluation.",
+    "image": "hp",
+    "category": "Machine Learning",
+    "links": {
+      "view": "#",
+      "code": "https://github.com/ibrahimkhan7059/house_price_analysis"
+    }
+  }
+
+]
