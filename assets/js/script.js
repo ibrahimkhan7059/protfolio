@@ -37,31 +37,70 @@ $(document).ready(function () {
         }, 500, 'linear')
     });
 
-    // <!-- emailjs to mail contact form data -->
+    // <!-- Contact form handler -->
     $("#contact-form").submit(function (event) {
         event.preventDefault();
         
-        emailjs.init("user_TTDmetQLYgWCLzHTDgqxm");
-
-        var templateParams = {
-            to_email: "ibrahimkhan7059@gmail.com",
-            from_name: document.querySelector('input[name="name"]').value,
-            from_email: document.querySelector('input[name="email"]').value,
+        // Get form data
+        var formData = {
+            name: document.querySelector('input[name="name"]').value,
+            email: document.querySelector('input[name="email"]').value,
             phone: document.querySelector('input[name="phone"]').value,
             message: document.querySelector('textarea[name="message"]').value
         };
 
-        emailjs.send('contact_service', 'template_contact', templateParams)
-            .then(function (response) {
-                console.log('SUCCESS!', response.status, response.text);
+        // Validate form
+        if (!formData.name || !formData.email || !formData.message) {
+            alert("❌ Please fill in all required fields!");
+            return false;
+        }
+
+        // Validate email
+        var emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(formData.email)) {
+            alert("❌ Please enter a valid email address!");
+            return false;
+        }
+
+        // Show loading state
+        var submitBtn = document.querySelector('.button-area button');
+        var originalText = submitBtn.innerHTML;
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+        submitBtn.disabled = true;
+
+        // Send via email API using Getform
+        fetch("https://getform.io/f/azjjkkxb", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                name: formData.name,
+                email: formData.email,
+                phone: formData.phone,
+                message: formData.message
+            })
+        })
+        .then(response => {
+            if (response.ok) {
+                alert("✅ Message Sent Successfully!\n\nThank you for reaching out! I'll get back to you soon.");
                 document.getElementById("contact-form").reset();
-                alert("✅ Form Submitted Successfully!\n\nMessage bhej diya gaya aapke email par: ibrahimkhan7059@gmail.com");
-            }, function (error) {
-                console.log('FAILED...', error);
-                alert("❌ Form Submission Failed!\n\nEmailJS setup nahi hua.\n\nDirect contact karne ke liye email reply karo: ibrahimkhan7059@gmail.com");
-            });
+            } else {
+                throw new Error('Server responded with error');
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            alert("❌ Failed to send message.\n\nPlease email directly to:\nibrahimkhan7059@gmail.com");
+        })
+        .finally(() => {
+            submitBtn.innerHTML = originalText;
+            submitBtn.disabled = false;
+        });
+
+        return false;
     });
-    // <!-- emailjs to mail contact form data -->
+    // <!-- Contact form handler -->
 
 });
 
